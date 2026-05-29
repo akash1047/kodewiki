@@ -1,0 +1,36 @@
+[project]
+name = "kodewiki"
+version = "0.1.0"
+description = "Codebase ingestion and query tool"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Akash Lohar" }]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.4.1",
+    "pathspec>=1.1.1",
+    "prompt-toolkit>=3.0.52",
+    "pydantic-ai>=1.103.0",
+    "rich>=13.0.0",
+    "tomlkit>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kodewiki"]
+
+[project.scripts]
+kodewiki = "kodewiki.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"

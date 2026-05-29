@@ -1,0 +1,17 @@
+# Drop this file as `.kodewiki.toml` in your project root (gitignored — contains API key).
+# kodewiki walks up from CWD looking for it; values here override
+# the global ~/.config/kodewiki/config.toml.
+
+[llm]
+model = "qwen3-coder-next"
+base_url = "https://ollama.com/v1"
+api_key = "your_api_key_here"
+
+# Per-profile overrides. Any key omitted inherits from [llm].
+# Profiles: chat (interactive REPL), mcp (MCP server)
+
+[llm.chat]
+model = "qwen3-coder-next"
+
+[llm.mcp]
+model = "nemotron-3-nano:30b"
